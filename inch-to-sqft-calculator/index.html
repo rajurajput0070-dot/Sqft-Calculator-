@@ -1,11 +1,1552 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inch to Sq.Ft. Calculator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Inch to Sq.Ft." />
+  <title>Inch to Sq.Ft. Calculator — Offline Ready</title>
+  <style>
+    /* =========================================
+       100% OFFLINE EMBEDDED STYLES
+       No external CSS, Fonts, or CDN required
+       ========================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-300: #5eead4;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-800: #115e59;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 576px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--teal-700);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-clear {
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-clear:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-clear:active {
+      transform: scale(0.96);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-download {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--teal-700);
+      border: 1px solid var(--teal-700);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-download:hover {
+      background: var(--teal-800);
+    }
+
+    .btn-download:active {
+      transform: scale(0.96);
+    }
+
+    /* Mode Switcher Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      background: rgba(226, 232, 240, 0.85);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-active {
+      background-color: var(--teal-700);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 118, 110, 0.28);
+    }
+
+    .tab-inactive {
+      background-color: transparent;
+      color: #475569;
+    }
+
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      padding: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 28px 16px 40px;
+      }
+      .card {
+        padding: 24px;
+      }
+      .brand-title {
+        font-size: 22px;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Door Type Selector */
+    .door-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .wpc-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .door-btn,
+    .wpc-sub-btn {
+      padding: 9px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: #334155;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .wpc-sub-btn {
+      padding: 7px 6px;
+    }
+
+    .door-btn:hover,
+    .wpc-sub-btn:hover {
+      background: var(--teal-50);
+      color: var(--teal-800);
+    }
+
+    .door-btn.active {
+      background: var(--teal-700);
+      color: #ffffff;
+      font-weight: 700;
+      border-color: var(--teal-700);
+      box-shadow: 0 1px 4px rgba(15, 118, 110, 0.25);
+    }
+
+    .wpc-sub-btn.active {
+      background: var(--teal-600);
+      color: #ffffff;
+      font-weight: 700;
+      border-color: var(--teal-600);
+      box-shadow: 0 1px 4px rgba(13, 148, 136, 0.25);
+    }
+
+    /* Inputs */
+    .grid-2-resp {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .grid-2-resp {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .label-row .field-label {
+      margin-bottom: 0;
+    }
+
+    .swap-btn {
+      background: transparent;
+      border: none;
+      color: var(--teal-700);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .swap-btn:hover {
+      background: var(--teal-50);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-lg {
+      width: 100%;
+      height: 54px;
+      padding: 0 48px 0 16px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .input-lg.pr-wide {
+      padding-right: 62px;
+    }
+
+    .input-lg:focus {
+      border-color: var(--teal-600);
+      background: var(--surface);
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .input-md {
+      width: 100%;
+      height: 48px;
+      padding: 0 12px 0 30px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .input-md:focus {
+      border-color: var(--teal-600);
+      background: var(--surface);
+    }
+
+    /* Hide number spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Quantity Stepper */
+    .qty-box {
+      display: flex;
+      align-items: center;
+      height: 48px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 44px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      font-size: 19px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: rgba(226, 232, 240, 0.7);
+    }
+
+    .qty-btn:active {
+      background: #cbd5e1;
+    }
+
+    .qty-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    /* Standard Sizes Panel */
+    .std-box {
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .std-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .std-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .std-active-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-700);
+    }
+
+    .std-width-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .std-width-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      color: #475569;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .std-width-btn.active {
+      background: var(--teal-700);
+      color: #ffffff;
+      font-weight: 700;
+      border-color: var(--teal-700);
+    }
+
+    .std-size-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .std-size-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      color: #334155;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .std-size-btn.active {
+      background: var(--teal-700);
+      color: #ffffff;
+      font-weight: 700;
+      border-color: var(--teal-700);
+    }
+
+    /* Result Box */
+    .result-box {
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-800) 100%);
+      color: #ffffff;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .result-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .result-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(204, 251, 241, 0.9);
+    }
+
+    .door-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .result-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .result-number {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .result-unit {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--teal-100);
+    }
+
+    .result-note {
+      font-size: 12px;
+      color: rgba(204, 251, 241, 0.92);
+      margin-top: 4px;
+    }
+
+    .amount-box {
+      text-align: right;
+    }
+
+    .amount-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(94, 234, 212, 0.25);
+      font-size: 12px;
+      color: var(--teal-100);
+    }
+
+    .result-meta strong {
+      color: #ffffff;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-result-secondary {
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-result-secondary:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-result-secondary:active,
+    .btn-result-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-result-primary {
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: #ffffff;
+      color: var(--teal-800);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-result-primary:hover {
+      background: var(--teal-50);
+    }
+
+    /* Direct Mode */
+    .direct-divider {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 0;
+    }
+
+    .direct-summary {
+      border-radius: 16px;
+      background: var(--surface-soft);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .direct-summary span {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .direct-summary strong {
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Saved List Card */
+    .list-card {
+      margin-top: 18px;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      padding: 18px;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .list-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .list-grand {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .list-grand strong.teal {
+      color: var(--teal-700);
+    }
+
+    .list-grand strong.dark {
+      color: var(--text-main);
+    }
+
+    .list-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm-teal {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: none;
+      background: var(--teal-50);
+      color: var(--teal-800);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sm-rose {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: none;
+      background: var(--rose-50);
+      color: var(--rose-700);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .items-list {
+      list-style: none;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--surface-soft);
+    }
+
+    .saved-item:first-child {
+      border-top: none;
+    }
+
+    .saved-item-info {
+      min-width: 0;
+    }
+
+    .saved-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-item-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .del-btn:hover {
+      background: var(--rose-50);
+      color: var(--rose-600);
+    }
+
+    /* Offline Pill Footer */
+    .offline-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
-<p>placeholder temporary</p>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">ft²</span>
+        <div>
+          <h1 class="brand-title">Inch to Sq.Ft.</h1>
+          <p class="brand-sub">Formula: (Length × Width) ÷ 144</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="downloadAppBtn" type="button" class="btn-download" title="Download Offline File">⬇ Save</button>
+        <button id="clearAllBtn" type="button" class="btn-clear">Clear (C)</button>
+      </div>
+    </header>
+
+    <!-- Mode Switcher -->
+    <div class="tabs" role="tablist" aria-label="Calculator Mode">
+      <button id="tabLW" type="button" role="tab" aria-selected="true" class="tab-btn tab-active">
+        L × W (Inch → Sq.Ft.)
+      </button>
+      <button id="tabDirect" type="button" role="tab" aria-selected="false" class="tab-btn tab-inactive">
+        Direct (Sq.In ↔ Sq.Ft.)
+      </button>
+    </div>
+
+    <!-- Main Calculator Card -->
+    <main class="card">
+      <!-- MODE 1: L x W -->
+      <section id="panelLW" class="stack">
+        <!-- Door Type Selector -->
+        <div>
+          <span class="field-label">Door Type (Optional)</span>
+          <div id="doorTypeGroup" class="door-grid" role="group" aria-label="Door Type">
+            <button type="button" data-door="Lamination Door" class="door-btn">Lamination Door</button>
+            <button type="button" data-door="Laminate Door" class="door-btn">Laminate Door</button>
+            <button type="button" data-door="WPC Door" class="door-btn">WPC Door</button>
+          </div>
+          <div id="wpcSubGroup" class="wpc-sub-grid hidden" role="group" aria-label="WPC Type">
+            <button type="button" data-wpc="WPC Plain" class="wpc-sub-btn">WPC Plain</button>
+            <button type="button" data-wpc="WPC Texture" class="wpc-sub-btn">WPC Texture</button>
+          </div>
+        </div>
+
+        <!-- Length & Width Inputs -->
+        <div class="grid-2-resp">
+          <div>
+            <label for="lengthInput" class="field-label">Length (Inch)</label>
+            <div class="input-wrap">
+              <input id="lengthInput" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 81" class="input-lg" />
+              <span class="input-unit">in</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="label-row">
+              <label for="widthInput" class="field-label">Width (Inch)</label>
+              <button id="swapBtn" type="button" title="Swap Length & Width" class="swap-btn">⇄ Swap</button>
+            </div>
+            <div class="input-wrap">
+              <input id="widthInput" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 32" class="input-lg" />
+              <span class="input-unit">in</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Qty & Rate -->
+        <div class="grid-2">
+          <div>
+            <label for="qtyInput" class="field-label">Qty (Pieces)</label>
+            <div class="qty-box">
+              <button id="qtyMinus" type="button" aria-label="Decrease quantity" class="qty-btn">−</button>
+              <input id="qtyInput" type="number" inputmode="numeric" min="1" step="1" value="1" class="qty-input" />
+              <button id="qtyPlus" type="button" aria-label="Increase quantity" class="qty-btn">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="rateInput" class="field-label">Rate / Sq.Ft. (Optional)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">₹</span>
+              <input id="rateInput" type="number" inputmode="decimal" step="any" min="0" placeholder="0" class="input-md" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Sizes (72-84 x 26-38) -->
+        <div class="std-box">
+          <div class="std-header">
+            <span class="std-title">Standard Sizes (Width × Length):</span>
+            <span id="stdActiveLabel" class="std-active-label">Width: 26"</span>
+          </div>
+          <div id="stdWidthTabs" class="std-width-tabs" role="group" aria-label="Standard Widths"></div>
+          <div id="stdSizeButtons" class="std-size-grid"></div>
+        </div>
+
+        <!-- Result Box -->
+        <div class="result-box">
+          <div class="result-top">
+            <div>
+              <div class="result-tag-row">
+                <span class="result-label">Total Area</span>
+                <span id="resultDoorBadge" class="door-badge hidden"></span>
+              </div>
+              <div class="result-value-row">
+                <span id="resultSqft" class="result-number">0.00</span>
+                <span class="result-unit">Sq.Ft.</span>
+              </div>
+              <p id="perPieceNote" class="result-note hidden">
+                1 piece = <strong id="singleSqft">0.00</strong> Sq.Ft.
+              </p>
+            </div>
+
+            <div id="amountBox" class="amount-box hidden">
+              <span class="result-label">Total Amount</span>
+              <div id="resultAmount" class="amount-value">₹0</div>
+              <p id="resultRateNote" class="result-note">@ ₹0/sq.ft</p>
+            </div>
+          </div>
+
+          <div class="result-meta">
+            <span>Sq.Inch: <strong id="resultSqIn">0</strong></span>
+            <span>Sq.Meter: <strong id="resultSqM">0.000</strong></span>
+            <span>Feet: <strong id="resultFeetDim">0 × 0 ft</strong></span>
+          </div>
+
+          <div class="result-actions">
+            <button id="copyResultBtn" type="button" class="btn-result-secondary">Copy Result</button>
+            <button id="addToListBtn" type="button" class="btn-result-primary">+ Add to List</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 2: Direct Sq.Inch <-> Sq.Ft -->
+      <section id="panelDirect" class="stack hidden">
+        <div>
+          <label for="directSqInInput" class="field-label">Square Inches (Sq.In.)</label>
+          <div class="input-wrap">
+            <input id="directSqInInput" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 4608" class="input-lg pr-wide" />
+            <span class="input-unit">sq.in</span>
+          </div>
+        </div>
+
+        <div class="direct-divider">⇅ (1 Sq.Ft. = 144 Sq.In.)</div>
+
+        <div>
+          <label for="directSqFtInput" class="field-label">Square Feet (Sq.Ft.)</label>
+          <div class="input-wrap">
+            <input id="directSqFtInput" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 32" class="input-lg pr-wide" />
+            <span class="input-unit">sq.ft</span>
+          </div>
+        </div>
+
+        <div class="direct-summary">
+          <span>Square Meters:</span>
+          <strong id="directSqM">0.000 m²</strong>
+        </div>
+      </section>
+    </main>
+
+    <!-- Saved Calculation List (Totalizer) -->
+    <section id="listSection" class="list-card hidden">
+      <div class="list-header">
+        <div>
+          <h2 class="list-title">Saved Items (<span id="listCount">0</span>)</h2>
+          <p class="list-grand">
+            Grand Total: <strong id="grandTotalSqft" class="teal">0.00 Sq.Ft.</strong>
+            <span id="grandTotalAmountWrap" class="hidden"> • <strong id="grandTotalAmount" class="dark">₹0</strong></span>
+          </p>
+        </div>
+        <div class="list-btns">
+          <button id="copyListBtn" type="button" class="btn-sm-teal">Copy All</button>
+          <button id="clearListBtn" type="button" class="btn-sm-rose">Clear</button>
+        </div>
+      </div>
+      <ul id="itemsList" class="items-list"></ul>
+    </section>
+
+    <p class="offline-note">100% Offline Ready • Works without internet</p>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="toast"></div>
+  </div>
+
+  <script>
+    (function () {
+      // DOM Elements
+      const lengthInput = document.getElementById('lengthInput');
+      const widthInput = document.getElementById('widthInput');
+      const qtyInput = document.getElementById('qtyInput');
+      const rateInput = document.getElementById('rateInput');
+      const qtyMinus = document.getElementById('qtyMinus');
+      const qtyPlus = document.getElementById('qtyPlus');
+      const swapBtn = document.getElementById('swapBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const downloadAppBtn = document.getElementById('downloadAppBtn');
+
+      const resultSqft = document.getElementById('resultSqft');
+      const singleSqft = document.getElementById('singleSqft');
+      const perPieceNote = document.getElementById('perPieceNote');
+      const amountBox = document.getElementById('amountBox');
+      const resultAmount = document.getElementById('resultAmount');
+      const resultRateNote = document.getElementById('resultRateNote');
+      const resultSqIn = document.getElementById('resultSqIn');
+      const resultSqM = document.getElementById('resultSqM');
+      const resultFeetDim = document.getElementById('resultFeetDim');
+      const resultDoorBadge = document.getElementById('resultDoorBadge');
+
+      const copyResultBtn = document.getElementById('copyResultBtn');
+      const addToListBtn = document.getElementById('addToListBtn');
+
+      const tabLW = document.getElementById('tabLW');
+      const tabDirect = document.getElementById('tabDirect');
+      const panelLW = document.getElementById('panelLW');
+      const panelDirect = document.getElementById('panelDirect');
+
+      const directSqInInput = document.getElementById('directSqInInput');
+      const directSqFtInput = document.getElementById('directSqFtInput');
+      const directSqM = document.getElementById('directSqM');
+
+      const listSection = document.getElementById('listSection');
+      const listCount = document.getElementById('listCount');
+      const grandTotalSqft = document.getElementById('grandTotalSqft');
+      const grandTotalAmountWrap = document.getElementById('grandTotalAmountWrap');
+      const grandTotalAmount = document.getElementById('grandTotalAmount');
+      const itemsList = document.getElementById('itemsList');
+      const copyListBtn = document.getElementById('copyListBtn');
+      const clearListBtn = document.getElementById('clearListBtn');
+      const toastEl = document.getElementById('toast');
+
+      const doorBtns = document.querySelectorAll('.door-btn');
+      const wpcSubGroup = document.getElementById('wpcSubGroup');
+      const wpcSubBtns = document.querySelectorAll('.wpc-sub-btn');
+      const stdWidthTabs = document.getElementById('stdWidthTabs');
+      const stdSizeButtons = document.getElementById('stdSizeButtons');
+      const stdActiveLabel = document.getElementById('stdActiveLabel');
+
+      // State
+      let savedItems = [];
+      let selectedDoor = '';
+      let toastTimer = null;
+
+      // Load saved items from localStorage (works offline)
+      try {
+        const stored = localStorage.getItem('inch_sqft_items_v1');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) savedItems = parsed;
+        }
+      } catch (e) {
+        savedItems = [];
+      }
+
+      function persistItems() {
+        try {
+          localStorage.setItem('inch_sqft_items_v1', JSON.stringify(savedItems));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      // Toast helper
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 1800);
+      }
+
+      // Offline & iFrame safe copy helper
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          const ok = document.execCommand('copy');
+          showToast(ok ? successMsg : 'Copy failed');
+        } catch (e) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function parsePositive(val) {
+        const n = parseFloat(val);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      }
+
+      function formatINR(num) {
+        return '₹' + num.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      }
+
+      // Door Type Logic
+      function isWpcSelected() {
+        return selectedDoor === 'WPC Door' || selectedDoor === 'WPC Plain' || selectedDoor === 'WPC Texture';
+      }
+
+      function updateDoorUI() {
+        const wpcActive = isWpcSelected();
+        doorBtns.forEach((btn) => {
+          const d = btn.getAttribute('data-door');
+          const isSelected = d === 'WPC Door' ? wpcActive : d === selectedDoor;
+          btn.classList.toggle('active', isSelected);
+        });
+
+        wpcSubGroup.classList.toggle('hidden', !wpcActive);
+
+        wpcSubBtns.forEach((btn) => {
+          const isSubSelected = btn.getAttribute('data-wpc') === selectedDoor;
+          btn.classList.toggle('active', isSubSelected);
+        });
+
+        if (selectedDoor) {
+          resultDoorBadge.textContent = selectedDoor;
+          resultDoorBadge.classList.remove('hidden');
+        } else {
+          resultDoorBadge.textContent = '';
+          resultDoorBadge.classList.add('hidden');
+        }
+      }
+
+      doorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const door = btn.getAttribute('data-door');
+          if (door === 'WPC Door') {
+            selectedDoor = isWpcSelected() ? '' : 'WPC Door';
+          } else {
+            selectedDoor = selectedDoor === door ? '' : door;
+          }
+          updateDoorUI();
+        });
+      });
+
+      wpcSubBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sub = btn.getAttribute('data-wpc');
+          selectedDoor = selectedDoor === sub ? 'WPC Door' : sub;
+          updateDoorUI();
+        });
+      });
+
+      // Main L x W Calculation
+      function calculateLW() {
+        const L = parsePositive(lengthInput.value);
+        const W = parsePositive(widthInput.value);
+        const qtyRaw = parseInt(qtyInput.value, 10);
+        const qty = Number.isFinite(qtyRaw) && qtyRaw > 0 ? qtyRaw : 1;
+        const rate = parsePositive(rateInput.value);
+
+        const sqInOne = L * W;
+        const sqFtOne = sqInOne / 144;
+        const totalSqIn = sqInOne * qty;
+        const totalSqFt = sqFtOne * qty;
+        const totalSqM = totalSqFt * 0.09290304;
+
+        resultSqft.textContent = totalSqFt.toFixed(2);
+        resultSqIn.textContent = totalSqIn.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        resultSqM.textContent = totalSqM.toFixed(3);
+        resultFeetDim.textContent =
+          (L / 12).toFixed(2).replace(/\.00$/, '') +
+          ' × ' +
+          (W / 12).toFixed(2).replace(/\.00$/, '') +
+          ' ft';
+
+        if (qty > 1 && sqFtOne > 0) {
+          singleSqft.textContent = sqFtOne.toFixed(2);
+          perPieceNote.classList.remove('hidden');
+        } else {
+          perPieceNote.classList.add('hidden');
+        }
+
+        if (rate > 0 && totalSqFt > 0) {
+          resultAmount.textContent = formatINR(totalSqFt * rate);
+          resultRateNote.textContent = `@ ${formatINR(rate)}/sq.ft`;
+          amountBox.classList.remove('hidden');
+        } else {
+          amountBox.classList.add('hidden');
+        }
+      }
+
+      // Render Saved Items List
+      function renderList() {
+        if (savedItems.length === 0) {
+          listSection.classList.add('hidden');
+          itemsList.innerHTML = '';
+          return;
+        }
+        listSection.classList.remove('hidden');
+        listCount.textContent = savedItems.length;
+
+        let totalSqFtSum = 0;
+        let totalAmountSum = 0;
+        let hasAmount = false;
+
+        itemsList.innerHTML = '';
+        savedItems.forEach((item) => {
+          totalSqFtSum += item.totalSqFt;
+          if (item.amount > 0) {
+            totalAmountSum += item.amount;
+            hasAmount = true;
+          }
+
+          const li = document.createElement('li');
+          li.className = 'saved-item';
+
+          const left = document.createElement('div');
+          left.className = 'saved-item-info';
+
+          const title = document.createElement('div');
+          title.className = 'saved-item-title';
+          title.textContent =
+            (item.door ? `${item.door} • ` : '') +
+            `${item.L}" × ${item.W}"` +
+            (item.qty > 1 ? ` × ${item.qty} pcs` : '');
+
+          const sub = document.createElement('div');
+          sub.className = 'saved-item-sub';
+          sub.textContent =
+            `${item.totalSqFt.toFixed(2)} Sq.Ft.` +
+            (item.rate > 0 ? ` @ ${formatINR(item.rate)}/sq.ft` : '') +
+            (item.amount > 0 ? ` = ${formatINR(item.amount)}` : '');
+
+          left.appendChild(title);
+          left.appendChild(sub);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'del-btn';
+          delBtn.textContent = '✕';
+          delBtn.setAttribute('aria-label', 'Remove item');
+          delBtn.addEventListener('click', () => {
+            savedItems = savedItems.filter((x) => x.id !== item.id);
+            persistItems();
+            renderList();
+          });
+
+          li.appendChild(left);
+          li.appendChild(delBtn);
+          itemsList.appendChild(li);
+        });
+
+        grandTotalSqft.textContent = totalSqFtSum.toFixed(2) + ' Sq.Ft.';
+        if (hasAmount) {
+          grandTotalAmount.textContent = formatINR(totalAmountSum);
+          grandTotalAmountWrap.classList.remove('hidden');
+        } else {
+          grandTotalAmountWrap.classList.add('hidden');
+        }
+      }
+
+      // Event Listeners
+      [lengthInput, widthInput, qtyInput, rateInput].forEach((el) => {
+        el.addEventListener('input', calculateLW);
+      });
+
+      qtyMinus.addEventListener('click', () => {
+        const cur = parseInt(qtyInput.value, 10) || 1;
+        qtyInput.value = Math.max(1, cur - 1);
+        calculateLW();
+      });
+
+      qtyPlus.addEventListener('click', () => {
+        const cur = parseInt(qtyInput.value, 10) || 1;
+        qtyInput.value = cur + 1;
+        calculateLW();
+      });
+
+      swapBtn.addEventListener('click', () => {
+        const tmp = lengthInput.value;
+        lengthInput.value = widthInput.value;
+        widthInput.value = tmp;
+        calculateLW();
+        renderStdSizes();
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        lengthInput.value = '';
+        widthInput.value = '';
+        qtyInput.value = '1';
+        rateInput.value = '';
+        selectedDoor = '';
+        updateDoorUI();
+        directSqInInput.value = '';
+        directSqFtInput.value = '';
+        directSqM.textContent = '0.000 m²';
+        calculateLW();
+        renderStdSizes();
+        if (!panelLW.classList.contains('hidden')) {
+          lengthInput.focus();
+        } else {
+          directSqInInput.focus();
+        }
+      });
+
+      // Direct Offline File Download Button (hides itself once opened locally via file://)
+      if (downloadAppBtn) {
+        if (window.location.protocol === 'file:') {
+          downloadAppBtn.classList.add('hidden');
+        } else {
+          downloadAppBtn.addEventListener('click', () => {
+            try {
+              const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+              const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'inch_to_sqft_calculator.html';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              showToast('Offline file download ho rahi hai...');
+            } catch (e) {
+              showToast('Download blocked — Code copy karke save karein');
+            }
+          });
+        }
+      }
+
+      copyResultBtn.addEventListener('click', () => {
+        const L = parsePositive(lengthInput.value);
+        const W = parsePositive(widthInput.value);
+        if (L === 0 || W === 0) {
+          showToast('Enter Length & Width first');
+          return;
+        }
+        const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        const rate = parsePositive(rateInput.value);
+        const sqft = ((L * W) / 144) * qty;
+        let text =
+          (selectedDoor ? `${selectedDoor}: ` : '') +
+          `${L}" × ${W}"` +
+          (qty > 1 ? ` × ${qty} pcs` : '') +
+          ` = ${sqft.toFixed(2)} Sq.Ft.`;
+        if (rate > 0) {
+          text += ` @ ${formatINR(rate)}/sq.ft = ${formatINR(sqft * rate)}`;
+        }
+        copyText(text, 'Result copied!');
+      });
+
+      addToListBtn.addEventListener('click', () => {
+        const L = parsePositive(lengthInput.value);
+        const W = parsePositive(widthInput.value);
+        if (L === 0 || W === 0) {
+          showToast('Enter Length & Width first');
+          return;
+        }
+        const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        const rate = parsePositive(rateInput.value);
+        const totalSqFt = ((L * W) / 144) * qty;
+        const amount = rate > 0 ? totalSqFt * rate : 0;
+
+        savedItems.unshift({
+          id: Date.now() + Math.random(),
+          door: selectedDoor,
+          L,
+          W,
+          qty,
+          rate,
+          totalSqFt,
+          amount
+        });
+        persistItems();
+        renderList();
+        showToast('Added to list');
+      });
+
+      copyListBtn.addEventListener('click', () => {
+        if (savedItems.length === 0) return;
+        let sumSqFt = 0;
+        let sumAmt = 0;
+        const lines = savedItems.map((it, idx) => {
+          sumSqFt += it.totalSqFt;
+          sumAmt += it.amount;
+          return (
+            `${idx + 1}. ` +
+            (it.door ? `${it.door} — ` : '') +
+            `${it.L}" × ${it.W}"` +
+            (it.qty > 1 ? ` × ${it.qty}` : '') +
+            ` = ${it.totalSqFt.toFixed(2)} Sq.Ft.` +
+            (it.rate > 0 ? ` @ ${formatINR(it.rate)}/sq.ft` : '') +
+            (it.amount > 0 ? ` = ${formatINR(it.amount)}` : '')
+          );
+        });
+        lines.push(
+          `Total: ${sumSqFt.toFixed(2)} Sq.Ft.` +
+            (sumAmt > 0 ? ` | ${formatINR(sumAmt)}` : '')
+        );
+        copyText(lines.join('\n'), 'Full list copied!');
+      });
+
+      clearListBtn.addEventListener('click', () => {
+        savedItems = [];
+        persistItems();
+        renderList();
+        showToast('List cleared');
+      });
+
+      // Mode Switcher
+      function switchTab(mode) {
+        const isLW = mode === 'lw';
+        tabLW.className = isLW ? 'tab-btn tab-active' : 'tab-btn tab-inactive';
+        tabDirect.className = isLW ? 'tab-btn tab-inactive' : 'tab-btn tab-active';
+        tabLW.setAttribute('aria-selected', String(isLW));
+        tabDirect.setAttribute('aria-selected', String(!isLW));
+        panelLW.classList.toggle('hidden', !isLW);
+        panelDirect.classList.toggle('hidden', isLW);
+        if (isLW) {
+          lengthInput.focus();
+        } else {
+          directSqInInput.focus();
+        }
+      }
+
+      tabLW.addEventListener('click', () => switchTab('lw'));
+      tabDirect.addEventListener('click', () => switchTab('direct'));
+
+      // Direct Sq.In <-> Sq.Ft Converter
+      directSqInInput.addEventListener('input', () => {
+        const sqIn = parsePositive(directSqInInput.value);
+        if (directSqInInput.value === '') {
+          directSqFtInput.value = '';
+          directSqM.textContent = '0.000 m²';
+          return;
+        }
+        const sqFt = sqIn / 144;
+        directSqFtInput.value = sqFt.toFixed(4).replace(/\.?0+$/, '');
+        directSqM.textContent = (sqFt * 0.09290304).toFixed(3) + ' m²';
+      });
+
+      directSqFtInput.addEventListener('input', () => {
+        const sqFt = parsePositive(directSqFtInput.value);
+        if (directSqFtInput.value === '') {
+          directSqInInput.value = '';
+          directSqM.textContent = '0.000 m²';
+          return;
+        }
+        const sqIn = sqFt * 144;
+        directSqInInput.value = sqIn.toFixed(2).replace(/\.?0+$/, '');
+        directSqM.textContent = (sqFt * 0.09290304).toFixed(3) + ' m²';
+      });
+
+      // Standard Sizes (72, 75, 78, 81, 84 x 26, 28, 30, 32, 34, 36, 38)
+      const stdWidths = [26, 28, 30, 32, 34, 36, 38];
+      const stdLengths = [72, 75, 78, 81, 84];
+      let activeStdWidth = 26;
+
+      function renderStdSizes() {
+        stdActiveLabel.textContent = `Width: ${activeStdWidth}"`;
+        stdWidthTabs.innerHTML = '';
+        stdWidths.forEach((w) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = `${w}"`;
+          btn.className = w === activeStdWidth ? 'std-width-btn active' : 'std-width-btn';
+          btn.addEventListener('click', () => {
+            activeStdWidth = w;
+            renderStdSizes();
+          });
+          stdWidthTabs.appendChild(btn);
+        });
+
+        stdSizeButtons.innerHTML = '';
+        stdLengths.forEach((l) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected =
+            parseFloat(lengthInput.value) === l &&
+            parseFloat(widthInput.value) === activeStdWidth;
+          btn.className = isSelected ? 'std-size-btn active' : 'std-size-btn';
+          btn.textContent = `${l}×${activeStdWidth}`;
+          btn.addEventListener('click', () => {
+            lengthInput.value = l;
+            widthInput.value = activeStdWidth;
+            calculateLW();
+            renderStdSizes();
+          });
+          stdSizeButtons.appendChild(btn);
+        });
+      }
+
+      [lengthInput, widthInput].forEach((el) => {
+        el.addEventListener('input', renderStdSizes);
+      });
+
+      // Initial render
+      renderStdSizes();
+      calculateLW();
+      renderList();
+    })();
+  </script>
 </body>
 </html>
